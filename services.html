@@ -264,22 +264,20 @@ body{letter-spacing:-.004em}
 <p>Practical articles, checklists, event news and the occasional update on local government, communications and business. No fixed schedule, and you can leave the list whenever you wish.</p>
 <p class="updates-contact">Questions? Email <a href="mailto:strategicfreedom@icloud.com">strategicfreedom@icloud.com</a>.</p>
 </div>
-<form action="https://formsubmit.co/strategicfreedom@icloud.com" class="updates-form" data-formsubmit="updates" id="updates-form" method="POST">
-<input name="_subject" type="hidden" value="Strategic Freedom | Email updates signup"/>
-<input name="_template" type="hidden" value="table"/>
+<form action="#" class="updates-form" data-submission="updates" id="updates-form" method="POST">
+<input name="subject" type="hidden" value="Strategic Freedom | Email updates signup"/>
 <input name="submission_type" type="hidden" value="Updates signup request"/>
 <input name="consent_method" type="hidden" value="Website form / express opt-in checkbox"/>
 <input name="consent_wording" type="hidden" value="I agree to receive occasional emails from Strategic Freedom about communications, municipal affairs, campaigns, events, and business. I can unsubscribe at any time by contacting strategicfreedom@icloud.com."/>
 <input name="submitted_at_utc" type="hidden" value=""/>
 <input name="source_page" type="hidden" value="services.html"/>
-<input name="_next" type="hidden" value="https://harmart1.github.io/Strategic-Freedom/submission-received.html"/>
 <div aria-hidden="true" class="spam-field"><label>Leave this field empty<input autocomplete="off" name="_honey" tabindex="-1" type="text"/></label></div>
 <div class="updates-fields"><label for="updates-name">Name <span class="optional">(optional)</span><input autocomplete="name" id="updates-name" maxlength="120" name="name" placeholder="Your name"/></label>
 <label for="updates-email">Email address <span aria-hidden="true">*</span><input autocomplete="email" id="updates-email" maxlength="160" name="email" placeholder="name@example.ca" required="" type="email"/></label></div>
 <label class="updates-consent" for="updates-consent"><input id="updates-consent" name="express_consent" required="" type="checkbox" value="Yes — expressly agreed to email updates"/><span>I agree to receive occasional emails from Strategic Freedom about communications, municipal affairs, campaigns, events and business. I can unsubscribe at any time.</span></label>
-<button class="btn btn-gold updates-submit" type="submit">Sign up for email updates <svg aria-hidden="true" class="icon"><use href="#i-arrow"></use></svg></button>
-<p class="updates-fine">Signing up sends your request to Strategic Freedom for addition to its email list; it does not create an automatic newsletter account. Form details pass through FormSubmit. Read our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms of Use</a>, or <a href="mailto:strategicfreedom@icloud.com?subject=Unsubscribe%20from%20Strategic%20Freedom%20updates">ask to unsubscribe</a>. <span class="casl-address">Business mailing address: <strong>356 Queen St. E, Sault Ste. Marie, Ontario, P6A 1Z1</strong>.</span></p>
-</form>
+<button class="btn btn-gold updates-submit" type="submit" disabled>Prepare signup email <svg aria-hidden="true" class="icon"><use href="#i-arrow"></use></svg></button>
+<p class="updates-fine">Signing up sends your request to Strategic Freedom for addition to its email list; it does not create an automatic newsletter account. <span data-delivery-note>Complete the form to prepare your signup email; you must send it from your email app.</span> Read our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms of Use</a>, or <a href="mailto:strategicfreedom@icloud.com?subject=Unsubscribe%20from%20Strategic%20Freedom%20updates">ask to unsubscribe</a>. <span class="casl-address">Business mailing address: <strong>356 Queen St. E, Sault Ste. Marie, Ontario, P6A 1Z1</strong>.</span></p>
+<div class="sf-delivery-status" role="status" aria-live="polite"></div><div class="sf-email-fallback" hidden><p>Your message is ready. Send it using your email app, or copy it into iCloud Mail or another email service.</p><textarea aria-label="Prepared email text" readonly rows="7"></textarea><div class="sf-fallback-actions"><a class="btn btn-primary" data-open-email href="mailto:strategicfreedom@icloud.com">Open email app</a><button class="btn btn-outline" type="button" data-copy-email>Copy email text</button></div><p class="note">Nothing is sent until you send the email yourself. Recipient: strategicfreedom@icloud.com.</p></div><noscript><p>JavaScript is unavailable. Please email <a href="mailto:strategicfreedom@icloud.com">strategicfreedom@icloud.com</a> directly.</p></noscript></form>
 </div>
 </section>
 <footer class="footer"><div class="container"><div class="footer-grid"><div><strong>Strategic Freedom</strong><p>Communications, municipal affairs, campaigns and business advice. Based in Sault Ste. Marie.</p></div><div><div class="footer-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="index.html#updates">Updates</a><a href="knowledge.html">Tactical Knowledge</a><a href="terms.html">Terms of Use</a><a href="privacy.html">Privacy Policy</a><a data-guide-download="" download="" href="assets/strategic-freedom-practical-strategy-guide.pdf">Practical guide</a></div></div><div><p>Sault Ste. Marie, Ontario<br/>Working with clients in Northern Ontario and beyond</p></div></div><div class="footer-small">© <span class="year">2026</span> Strategic Freedom. Assignments are subject to agreement and applicable rules. The founder portraits are illustrations and require approval before publication.</div></div></footer><script>(()=>{
@@ -327,5 +325,5 @@ body{letter-spacing:-.004em}
   window.addEventListener('resize',apply,{passive:true});
 })();
 </script>
-<script defer src="assets/submissions.js"></script>
+<link rel="stylesheet" href="assets/submissions.css"><script defer src="assets/submission-config.js"></script><script defer src="assets/submissions.js"></script>
 </body></html>

@@ -28,13 +28,13 @@ for name,count in expected.items():
     p=pages[name];assert len(p.forms)==count,(name,"form count")
     for form in p.forms:
         a=form["attrs"];f=form["fields"]
-        assert a.get("action")=="https://formsubmit.co/"+recipient and a.get("method","").upper()=="POST",(name,"destination")
-        assert f["_next"]["value"]=="https://harmart1.github.io/Strategic-Freedom/submission-received.html",(name,"return")
+        assert a.get("action")=="#" and a.get("method","").upper()=="POST",(name,"destination")
+        assert "subject" in f and "_next" not in f,(name,"subject and safe local fallback")
         assert f["source_page"]["value"]==name
         assert "required" in f["email"] and f["email"]["type"]=="email"
         assert "_honey" in f and "submitted_at_utc" in f
         assert f.get("_captcha",{}).get("value","true")!="false"
-        if a["data-formsubmit"]=="updates":
+        if a["data-submission"]=="updates":
             assert f["express_consent"]["type"]=="checkbox" and "checked" not in f["express_consent"] and "required" in f["express_consent"]
             assert recipient in f["consent_wording"]["value"]
         else:
@@ -51,4 +51,4 @@ for name,p in pages.items():
 assert "submission-received.html" in pages
 assert recipient in (root/"privacy.html").read_text(encoding="utf-8")
 assert recipient in (root/"terms.html").read_text(encoding="utf-8")
-print("PASS all 7 native POST forms, consent requirements, confirmation route and local assets across",len(pages),"HTML pages.")
+print("PASS all 7 resilient email forms, consent requirements, confirmation route and local assets across",len(pages),"HTML pages.")
