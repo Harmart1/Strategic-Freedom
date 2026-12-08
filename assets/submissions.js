@@ -21,14 +21,14 @@ function start(){
   form.addEventListener('submit',async e=>{
    e.preventDefault();if(button.disabled||!form.reportValidity())return;
    const fields=Object.fromEntries(new FormData(form));
-   if(fields._honey)return;
-   delete fields._honey;
+   if(fields._honey||form.elements.namedItem('botcheck')?.checked)return;
+   delete fields._honey;delete fields.botcheck;
    fields.submitted_at_utc=new Date().toISOString();
    fallback.hidden=true;
    if(!enabled){prepare(fields,'Direct email mode — your message has not been sent yet.');return;}
    button.disabled=true;button.textContent='Sending…';status.textContent='Submitting securely…';
    try{
-    const response=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({...fields,access_key:key}),signal:AbortSignal.timeout(15000)});
+    const response=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({...fields,botcheck:false,access_key:key}),signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(15000):undefined});
     const data=await response.json();
     if(!response.ok||data.success!==true)throw Error('Delivery not confirmed');
     status.textContent='Your request was accepted for email delivery. Thank you.';form.reset();

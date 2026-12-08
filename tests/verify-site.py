@@ -32,7 +32,7 @@ for name,count in expected.items():
         assert "subject" in f and "_next" not in f,(name,"subject and safe local fallback")
         assert f["source_page"]["value"]==name
         assert "required" in f["email"] and f["email"]["type"]=="email"
-        assert "_honey" in f and "submitted_at_utc" in f
+        assert "_honey" in f and "botcheck" in f and "submitted_at_utc" in f
         assert f.get("_captcha",{}).get("value","true")!="false"
         if a["data-submission"]=="updates":
             assert f["express_consent"]["type"]=="checkbox" and "checked" not in f["express_consent"] and "required" in f["express_consent"]
@@ -51,4 +51,6 @@ for name,p in pages.items():
 assert "submission-received.html" in pages
 assert recipient in (root/"privacy.html").read_text(encoding="utf-8")
 assert recipient in (root/"terms.html").read_text(encoding="utf-8")
+import re
+assert re.search(r\'accessKey:"[0-9a-f-]{36}"\',(root/"assets/submission-config.js").read_text())
 print("PASS all 7 resilient email forms, consent requirements, confirmation route and local assets across",len(pages),"HTML pages.")
