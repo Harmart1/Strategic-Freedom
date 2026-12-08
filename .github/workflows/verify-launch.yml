@@ -1,0 +1,16 @@
+name: Verify Strategic Freedom launch
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify website forms and assets
+        run: python3 tests/verify-site.py
+      - name: Check shared submission script syntax
+        run: node --check assets/submissions.js
