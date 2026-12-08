@@ -261,6 +261,8 @@ body{letter-spacing:-.004em}
 <input name="_template" type="hidden" value="table"/>
 <input name="submission_type" type="hidden" value="Website message / consultation inquiry"/>
 <input name="submitted_at_utc" type="hidden" value=""/>
+<input name="source_page" type="hidden" value="contact.html"/>
+<input name="_next" type="hidden" value="https://harmart1.github.io/Strategic-Freedom/submission-received.html"/>
 <div aria-hidden="true" class="spam-field"><label>Leave this field empty<input autocomplete="off" name="_honey" tabindex="-1" type="text"/></label></div>
 <div class="form-row">
 <label>Full name<input autocomplete="name" maxlength="120" name="name" placeholder="Your name" required=""/></label>
@@ -269,7 +271,7 @@ body{letter-spacing:-.004em}
 <label>Area of interest<select name="service" required=""><option value="">Choose a service</option><option>Public relations and communications</option><option>Campaign and candidate strategy</option><option>Municipal affairs and governance</option><option>Business strategy and positioning</option><option>Other / not sure</option></select></label>
 <label>A little about the project<textarea maxlength="3000" minlength="10" name="message" placeholder="What needs to happen, and by when?" required=""></textarea></label>
 <button class="btn btn-primary" type="submit">Send your message <svg aria-hidden="true" class="icon"><use href="#i-arrow"></use></svg></button>
-<p class="note">Your message is sent through FormSubmit to <a href="mailto:strategicfreedom@icloud.com">strategicfreedom@icloud.com</a>. You may be asked to complete a spam check. Please avoid sending confidential or sensitive details through this form. <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms of Use</a>.</p>
+<p class="note">Your message is forwarded through FormSubmit to <a href="mailto:strategicfreedom@icloud.com">strategicfreedom@icloud.com</a>. You may be asked to complete a spam check. If delivery is uncertain, please use the direct email link below. Please avoid sending confidential or sensitive details through this form. <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms of Use</a>.</p>
 <p class="contact-backup">Prefer email? <a href="mailto:strategicfreedom@icloud.com?subject=Strategic%20Freedom%20inquiry">Write to us directly</a>.</p>
 </form></div></section><section aria-labelledby="guide-heading" class="section guide" id="guide"><div class="container guide-grid"><div><img alt="Cover of The Practical Strategy Playbook — a tips and worksheets guide" class="guide-cover" decoding="async" height="284" loading="lazy" src="assets/practical-guide-cover.webp" width="220"/></div><div><div class="eyebrow eyebrow-light">Free learning resource · Practical tools</div><h2 id="guide-heading">A practical guide you can keep.</h2><p>Our free, 13-page field guide includes a message checklist, advice for dealing with difficult public questions, tips for local campaigns and consultation, and worksheets for planning your next steps.</p><a class="btn btn-gold" data-guide-download="" download="Strategic-Freedom-Practical-Strategy-Playbook.pdf" href="assets/strategic-freedom-practical-strategy-guide.pdf"><svg aria-hidden="true" class="icon"><use href="#i-download"></use></svg> Download the 13-page PDF</a><div class="guide-meta">13 pages · Free PDF · No signup required · Printable worksheets</div><div class="guide-tip-strip"><span>Writing a public message</span><span>Public consultation</span><span>Explaining your business</span></div></div><aside class="guide-details"><h3>Inside the guide</h3><ul><li>A checklist for writing a public statement</li><li>What to do before answering a difficult question</li><li>A starting checklist for municipal campaigns</li><li>Ways to explain your offer without jargon</li><li>Fill-in worksheets and a 30-day action list</li></ul></aside></div></section></main><section aria-labelledby="updates-heading" class="updates-section" id="updates">
 <div class="container updates-grid">
@@ -286,6 +288,8 @@ body{letter-spacing:-.004em}
 <input name="consent_method" type="hidden" value="Website form / express opt-in checkbox"/>
 <input name="consent_wording" type="hidden" value="I agree to receive occasional emails from Strategic Freedom about communications, municipal affairs, campaigns, events, and business. I can unsubscribe at any time by contacting strategicfreedom@icloud.com."/>
 <input name="submitted_at_utc" type="hidden" value=""/>
+<input name="source_page" type="hidden" value="contact.html"/>
+<input name="_next" type="hidden" value="https://harmart1.github.io/Strategic-Freedom/submission-received.html"/>
 <div aria-hidden="true" class="spam-field"><label>Leave this field empty<input autocomplete="off" name="_honey" tabindex="-1" type="text"/></label></div>
 <div class="updates-fields"><label for="updates-name">Name <span class="optional">(optional)</span><input autocomplete="name" id="updates-name" maxlength="120" name="name" placeholder="Your name"/></label>
 <label for="updates-email">Email address <span aria-hidden="true">*</span><input autocomplete="email" id="updates-email" maxlength="160" name="email" placeholder="name@example.ca" required="" type="email"/></label></div>
@@ -340,14 +344,5 @@ body{letter-spacing:-.004em}
   window.addEventListener('resize',apply,{passive:true});
 })();
 </script>
-<script>
-// Record an exact UTC timestamp in each outgoing submission without intercepting the native POST.
-// Native submission is intentional: FormSubmit handles spam checks and receipt after email activation.
-document.querySelectorAll('form[data-formsubmit]').forEach(form=>{
-  form.addEventListener('submit',()=>{
-    const stamp=form.querySelector('[name="submitted_at_utc"]');
-    if(stamp)stamp.value=new Date().toISOString();
-  });
-});
-</script>
+<script defer src="assets/submissions.js"></script>
 </body></html>

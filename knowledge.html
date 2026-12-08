@@ -290,6 +290,8 @@ body{letter-spacing:-.004em}
 <input name="consent_method" type="hidden" value="Website form / express opt-in checkbox"/>
 <input name="consent_wording" type="hidden" value="I agree to receive occasional emails from Strategic Freedom about communications, municipal affairs, campaigns, events, and business. I can unsubscribe at any time by contacting strategicfreedom@icloud.com."/>
 <input name="submitted_at_utc" type="hidden" value=""/>
+<input name="source_page" type="hidden" value="knowledge.html"/>
+<input name="_next" type="hidden" value="https://harmart1.github.io/Strategic-Freedom/submission-received.html"/>
 <div aria-hidden="true" class="spam-field"><label>Leave this field empty<input autocomplete="off" name="_honey" tabindex="-1" type="text"/></label></div>
 <div class="updates-fields"><label for="updates-name">Name <span class="optional">(optional)</span><input autocomplete="name" id="updates-name" maxlength="120" name="name" placeholder="Your name"/></label>
 <label for="updates-email">Email address <span aria-hidden="true">*</span><input autocomplete="email" id="updates-email" maxlength="160" name="email" placeholder="name@example.ca" required="" type="email"/></label></div>
@@ -344,14 +346,5 @@ body{letter-spacing:-.004em}
   window.addEventListener('resize',apply,{passive:true});
 })();
 </script>
-<script>
-// Record an exact UTC timestamp in each outgoing submission without intercepting the native POST.
-// Native submission is intentional: FormSubmit handles spam checks and receipt after email activation.
-document.querySelectorAll('form[data-formsubmit]').forEach(form=>{
-  form.addEventListener('submit',()=>{
-    const stamp=form.querySelector('[name="submitted_at_utc"]');
-    if(stamp)stamp.value=new Date().toISOString();
-  });
-});
-</script>
+<script defer src="assets/submissions.js"></script>
 </body></html>
