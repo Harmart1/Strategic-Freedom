@@ -52,5 +52,5 @@ assert "submission-received.html" in pages
 assert recipient in (root/"privacy.html").read_text(encoding="utf-8")
 assert recipient in (root/"terms.html").read_text(encoding="utf-8")
 import re
-assert re.search(r\'accessKey:"[0-9a-f-]{36}"\',(root/"assets/submission-config.js").read_text())
+assert re.search(r'accessKey:"[0-9a-f-]{36}"',(root/"assets/submission-config.js").read_text())
 print("PASS all 7 resilient email forms, consent requirements, confirmation route and local assets across",len(pages),"HTML pages.")
